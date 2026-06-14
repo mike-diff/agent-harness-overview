@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import DiagramBand from "../components/DiagramBand.astro";
+import SubagentTree from "../components/SubagentTree.astro";
+import DelegationTranscript from "../components/DelegationTranscript.astro";
+
+const title = "Subagents · harness/agent";
+const description =
+  "Multi-agent harnesses: one lead agent spawning and coordinating subagents, each the same harness run in its own isolated context. Why split into many, the orchestration patterns, and the tradeoff.";
+
+const patterns: { pattern: string; how: string; good: string }[] = [
+  {
+    pattern: "Lead and workers",
+    how: "A coordinator delegates scoped subtasks to specialists and synthesizes the results.",
+    good: "General-purpose delegation.",
+  },
+  {
+    pattern: "Parallel fan-out",
+    how: "One large task is split into independent pieces, run at once, then merged.",
+    good: "Breadth: searching, reviewing, or generating many things quickly.",
+  },
+  {
+    pattern: "Pipeline",
+    how: "Each agent's output feeds the next, like an assembly line.",
+    good: "Staged work, such as research, then draft, then review.",
+  },
+  {
+    pattern: "Council",
+    how: "Several agents tackle the same problem independently; a judge picks or merges the best answer.",
+    good: "Hard problems where a single attempt is unreliable.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="canvas pt-[clamp(2.5rem,7vw,5.5rem)] pb-20">
+    <p class="eyebrow eyebrow-harness">Multi-agent</p>
+    <h1 class="hero-title feature">One agent can run a team of agents.</h1>
+    <p class="standfirst feature">
+      A single loop has one context and one focus. When a problem is too big for
+      that, the agent splits it across subagents, each its own harness,
+      coordinated by a lead.
+    </p>
+    <hr class="rule feature" />
+
+    <p>
+      Recall the central idea: a harness is a reusable engine. Nothing stops an
+      agent from spawning another instance of that engine to handle a piece of
+      the work. That is all a subagent is, the same harness, run again. And
+      delegation itself is just another tool with a schema: a task description
+      goes in, a summary comes back.
+    </p>
+
+    <Section
+      eyebrow="Why split"
+      accent="harness"
+      id="why"
+      title="Three reasons to use more than one"
+    >
+      <p class="lede">
+        <strong class="text-ink">Context isolation:</strong> each subagent gets
+        its own fresh window, so a big exploration does not pollute the lead's
+        context. <strong class="text-ink">Parallelism:</strong> several subagents
+        can work at once. <strong class="text-ink">Specialization:</strong> a
+        subagent can be a focused reviewer, researcher, or tester, with its own
+        tools and prompt.
+      </p>
+      <p>
+        The lead does not do the detailed work itself. It delegates a well-scoped
+        task, the subagent runs its own loop in its own context, and only the
+        result comes back, a clean summary instead of a thousand lines of
+        intermediate noise.
+      </p>
+    </Section>
+
+    <DiagramBand class="full"><SubagentTree /></DiagramBand>
+
+    <Section
+      eyebrow="The shapes"
+      accent="harness"
+      id="patterns"
+      title="More than one way to wire a team"
+    >
+      <p class="lede">
+        Lead-and-workers, the shape above, is the most common, but it is not the
+        only one. A few patterns recur, and the right one depends on the work.
+      </p>
+    </Section>
+
+    <div class="popout">
+      <table class="w-full border-collapse text-left text-sm">
+        <caption class="sr-only">Common multi-agent orchestration patterns</caption>
+        <thead>
+          <tr class="border-b-2 border-harness/40">
+            <th scope="col" class="py-2 pr-4 font-700 text-harness">Pattern</th>
+            <th scope="col" class="py-2 pr-4 font-700 text-harness">How it works</th>
+            <th scope="col" class="py-2 font-700 text-harness">Good for</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            patterns.map((p) => (
+              <tr class="border-b border-hairline align-top">
+                <th scope="row" class="py-3 pr-4 font-600 whitespace-nowrap text-ink">
+                  {p.pattern}
+                </th>
+                <td class="py-3 pr-4 text-muted">{p.how}</td>
+                <td class="py-3 text-ink">{p.good}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <Section
+      eyebrow="The tradeoff"
+      accent="harness"
+      id="tradeoff"
+      title="More coverage, more overhead"
+    >
+      <p class="lede">
+        More agents mean more coverage and more parallel progress, but also more
+        coordination and more cost; every subagent is its own full loop. And
+        subagents cannot see each other's work, so the lead has to scope their
+        tasks to be independent. The rule of thumb: reach for subagents when one
+        context cannot hold the problem, or when isolation and specialization
+        are worth the overhead.
+      </p>
+    </Section>
+
+    <DelegationTranscript />
+
+    <p>
+      Multi-agent is the harness applied to itself. The same loop that drives one
+      agent drives a team of them, with a lead that delegates and synthesizes. It
+      is how an agent takes on work too large for a single window to hold.
+    </p>
+    <p class="flex flex-wrap gap-x-6 gap-y-2">
+      <a
+        href="/context"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Why one window has limits
+      </a>
+      <a
+        href="/"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        End of the tour: back to the overview
+      </a>
+    </p>
+  </article>
+</BaseLayout>

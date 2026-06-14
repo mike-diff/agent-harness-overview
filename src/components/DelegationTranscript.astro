@@ -1,0 +1,35 @@
+---
+/**
+ * One delegation, concretely: the lead hands a scoped task to a subagent, which
+ * runs its own loop in its own context, and only the one-line result returns.
+ */
+---
+
+<figure class="mx-auto max-w-xl">
+  <p class="mb-2 font-[family-name:var(--font-mono)] text-[0.65rem] font-700 tracking-wide text-harness uppercase">
+    one delegation
+  </p>
+  <div class="space-y-2 rounded-xl border border-hairline bg-paper p-4 font-[family-name:var(--font-mono)] text-xs">
+    <p>
+      <span class="font-700 text-ink">lead</span>
+      <span class="text-muted"> delegates → </span>reviewer: "check auth.ts for
+      security issues"
+    </p>
+    <p class="pl-4 text-muted">↓ reviewer runs its own loop, its own context</p>
+    <p class="pl-4 text-ink">read auth.ts · search "token" · read config.ts</p>
+    <p class="pl-4 text-muted">↑ only the result returns</p>
+    <p>
+      <span class="font-700 text-ink">reviewer</span>
+      <span class="text-muted"> → </span>"1 issue: a token is logged in plaintext
+      at line 42"
+    </p>
+    <p>
+      <span class="font-700 text-ink">lead</span>
+      <span class="text-muted"> continues with just that finding</span>
+    </p>
+  </div>
+  <figcaption class="mx-auto mt-3 max-w-prose text-center text-sm text-muted">
+    The lead never sees the reviewer's intermediate steps, only the one-line
+    result. That is context isolation, in action.
+  </figcaption>
+</figure>

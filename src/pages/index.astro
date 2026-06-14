@@ -1,0 +1,282 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import LoopDiagram from "../components/LoopDiagram.astro";
+import PrimitiveTable from "../components/PrimitiveTable.astro";
+import LayersTable from "../components/LayersTable.astro";
+import DiagramBand from "../components/DiagramBand.astro";
+import DomainAxis from "../components/DomainAxis.astro";
+import ModeAxis from "../components/ModeAxis.astro";
+import InteractiveLayerTable from "../components/InteractiveLayerTable.astro";
+import CapstoneMatrix from "../components/CapstoneMatrix.astro";
+import LoopTranscript from "../components/LoopTranscript.astro";
+
+const title = "Agent harness vs. coding agent: what's the difference?";
+const description =
+  "A plain-language explainer: a harness is the reusable loop + primitives; a coding agent is that same harness wired to coding tools, running in a codebase with tests as ground truth.";
+
+const anatomy: { href: string; name: string; gloss: string }[] = [
+  { href: "/primitives", name: "Primitives", gloss: "The five parts every harness is built from." },
+  { href: "/tools", name: "Tools", gloss: "The coding toolset: read, search, write, edit, bash." },
+  { href: "/context", name: "Context", gloss: "The context window, the agent's working memory." },
+  { href: "/memory", name: "Memory", gloss: "Working memory versus durable, long-term memory." },
+  { href: "/steering", name: "Steering", gloss: "The system prompt, the lever that shapes behavior." },
+  { href: "/oversight", name: "Oversight", gloss: "Autonomy, permissions, and where the gates go." },
+  { href: "/subagents", name: "Subagents", gloss: "One agent running a team of agents." },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="canvas pt-[clamp(2.5rem,7vw,5.5rem)] pb-20">
+    <!-- ───────────────────────── Hero ───────────────────────── -->
+    <p class="eyebrow eyebrow-harness">Composition, not inheritance</p>
+    <h1 class="hero-title feature">
+      A coding agent is just a harness with coding tools wired in.
+    </h1>
+    <p class="standfirst feature">
+      An <strong class="font-600 text-ink">agent harness</strong> is the reusable
+      engine: a loop plus a handful of primitives. A
+      <strong class="font-600 text-ink">coding agent</strong> is that same engine
+      wired to <span class="chip chip-agent">read</span>
+      <span class="chip chip-agent">search</span>
+      <span class="chip chip-agent">write</span>
+      <span class="chip chip-agent">edit</span>
+      <span class="chip chip-agent">bash</span>, running in a codebase with tests
+      as its ground truth.
+    </p>
+    <hr class="rule feature" />
+
+    <!-- ──────────────────────── Part 1 ──────────────────────── -->
+    <Section
+      eyebrow="Part 1"
+      accent="harness"
+      id="harness"
+      title="What is an agent harness? At its core, it's a loop."
+    >
+      <p class="lede">
+        Strip away the marketing and an agent harness is one thing: a loop that
+        turns a language model (which only does text-in / text-out) into
+        something that can act in the world.
+      </p>
+
+      <div class="text-cols feature">
+        <p>
+          The model itself is stateless and inert. Given tokens, it predicts
+          tokens. That's all it does. The harness is the surrounding program
+          that makes a model <em>useful</em> as an agent, assembling its
+          context, running the tools it asks for, and feeding the results back.
+        </p>
+        <p>
+          <strong class="text-ink">Mental model:</strong> the model is the brain;
+          the harness is the body and nervous system. The brain is fixed and
+          rented. The harness is where you express intent, which is why two
+          agents on the same model can feel completely different.
+        </p>
+      </div>
+
+      <div class="split feature">
+        <div>
+          <p class="col-title">The minimal loop</p>
+          <LoopDiagram />
+        </div>
+        <div>
+          <p class="col-title">The five primitives</p>
+          <PrimitiveTable />
+        </div>
+      </div>
+
+      <p>
+        The primitives are simple. The hard, valuable part is the
+        <strong class="text-ink">policy decisions</strong> around them: what goes
+        in context, when to stop looping, how to handle a tool that errors or
+        returns garbage, which actions need human approval. A toy harness is
+        ~100 lines; a production one is mostly that messy robustness.
+      </p>
+    </Section>
+
+    <!-- ───────────── The first wrapper: tools / domain ───────────── -->
+    <DiagramBand
+      id="tools-wrapper"
+      eyebrow="The first wrapper"
+      title="Same core, swap the tools"
+      class="full"
+    >
+      <Fragment slot="intro">
+        Read top to bottom. A coding agent doesn't <em>inherit</em> from a
+        harness; it <strong class="text-ink">contains</strong> one and wires
+        tools into it.
+      </Fragment>
+      <DomainAxis />
+    </DiagramBand>
+
+    <!-- ──────────────────────── Part 2 ──────────────────────── -->
+    <Section
+      eyebrow="Part 2"
+      accent="agent"
+      id="coding-agent"
+      title="What is a coding agent, and how does it differ?"
+    >
+      <p class="lede">
+        A harness is the <strong class="text-ink">generic machine</strong>; a
+        coding agent is <strong class="text-ink"
+          >one specific thing you build with it</strong
+        >. One is a category, the other an instance. A coding agent is a harness
+        whose tools, system prompt, and environment are specialized for writing
+        software. Swap them and the same harness becomes a research agent or a
+        trading agent. The loop underneath is identical.
+      </p>
+
+      <div class="popout">
+        <LayersTable />
+      </div>
+
+      <p>
+        That last row is the important one. What makes coding agents work
+        unusually well is that the
+        <strong class="text-ink">environment gives ground-truth feedback for
+          free</strong
+        >. The agent writes code, runs the tests, sees red, fixes it, sees
+        green. The loop closes against an objective signal it didn't have to
+        invent. Most domains lack this; a research agent has no compiler to tell
+        it it's wrong.
+      </p>
+
+      <LoopTranscript />
+    </Section>
+
+    <!-- ───────────── Pivot: the first wrapper, in one line ───────────── -->
+    <h2 class="sr-only">The relationship, in one line</h2>
+    <blockquote class="pullquote full">
+      <span class="accent-harness">Harness</span> = the reusable engine. A
+      <span class="accent-agent">coding agent</span> is that same engine wired to
+      coding tools, with tests as its ground truth.
+    </blockquote>
+
+    <p>
+      Every coding agent <strong class="text-ink">contains</strong> a harness;
+      not every harness is a coding agent. That is the
+      <strong class="text-ink">first wrapper</strong>: change the tools, the
+      prompt, and the environment, and the same core serves any domain. But
+      tools are not the only wrapper. A
+      <strong class="text-ink">second, independent</strong> one decides whether
+      you watch the agent work or never see it at all.
+    </p>
+
+    <!-- ──────────────────────── Part 3 ──────────────────────── -->
+    <Section
+      eyebrow="Part 3"
+      accent="harness"
+      id="interactive"
+      title="Headless vs. interactive: the same loop, wrapped two ways"
+    >
+      <p class="lede">
+        This wrapper has nothing to do with tools. It is about how you
+        <em>run</em> the same agent. A headless run executes the loop to
+        completion and returns one answer; an interactive run keeps the loop
+        alive so you can converse with it and watch it work, the way a
+        chat-style coding assistant does.
+      </p>
+    </Section>
+
+    <!-- ───────────── The second wrapper: session / mode ───────────── -->
+    <DiagramBand
+      id="session-wrapper"
+      eyebrow="The second wrapper"
+      title="Same loop, wrapped two ways"
+      class="full"
+    >
+      <Fragment slot="intro">
+        Neither version touches the harness core. The wrapper around it decides
+        whether the work is visible and steerable.
+      </Fragment>
+      <ModeAxis />
+    </DiagramBand>
+
+    <div class="split feature">
+      <div>
+        <p class="col-title">Headless / batch</p>
+        <p>
+          One prompt in, one answer out. The loop runs to completion, silently
+          and without interruption. Ideal for cron jobs, CI, and automation
+          pipelines. In code, this is a single blocking call that returns the
+          agent's final result.
+        </p>
+      </div>
+      <div>
+        <p class="col-title">Interactive / conversational</p>
+        <p>
+          A living session you talk to and watch unfold: turn-taking, streamed
+          output, visible tool calls, approval prompts, and interruption. Ideal
+          for pair-working. In code, this is a long-lived session object you
+          send messages into and read a stream of events back from.
+        </p>
+      </div>
+    </div>
+
+    <div class="popout">
+      <InteractiveLayerTable />
+    </div>
+
+    <!-- ───────────── Capstone: the two axes crossed ───────────── -->
+    <DiagramBand
+      id="capstone"
+      eyebrow="Two wrappers, one core"
+      title="Every agent is one core, wrapped along two axes"
+      class="full"
+    >
+      <Fragment slot="intro">
+        Down the side, which tools (the domain). Across the top, how you run it
+        (the mode). Every cell is the same harness core.
+      </Fragment>
+      <CapstoneMatrix />
+    </DiagramBand>
+
+    <p>
+      That is the whole idea. Build the loop once and keep it domain-agnostic;
+      everything else, the tools, the environment, the session, the way you
+      watch it, is a wrapper you choose. <strong class="text-ink"
+        >Same core, many products.</strong
+      >
+    </p>
+
+    <!-- ─────────────── The anatomy: map into the deep pages ─────────────── -->
+    <Section
+      eyebrow="Go deeper"
+      accent="harness"
+      id="anatomy"
+      title="Take the harness apart, page by page"
+    >
+      <p class="lede">
+        This page is the map. Each piece of the harness, and the policies that
+        wrap around it, has its own page.
+      </p>
+    </Section>
+
+    <ul class="feature grid gap-3 sm:grid-cols-2">
+      {
+        anatomy.map((p) => (
+          <li>
+            <a
+              href={p.href}
+              class="block h-full rounded-xl border border-hairline bg-paper p-4 no-underline transition-colors hover:border-harness"
+            >
+              <p class="font-[family-name:var(--font-display)] text-lg font-600 text-ink">
+                {p.name}
+              </p>
+              <p class="mt-1 text-sm text-muted">{p.gloss}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p>
+      <a
+        href="/primitives"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Start at the beginning: the five primitives
+      </a>
+    </p>
+  </article>
+</BaseLayout>

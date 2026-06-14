@@ -1,0 +1,62 @@
+---
+/**
+ * Part 3 table: what the interactive wrapper adds on top of the bare loop.
+ * Real semantic table, same pattern as PrimitiveTable / LayersTable.
+ */
+const layers: { name: string; what: string }[] = [
+  {
+    name: "Persistent session",
+    what:
+      "Keeps the loop alive between turns. Your next message appends to the same history, so context and state carry across the whole conversation.",
+  },
+  {
+    name: "Streaming",
+    what:
+      "Consumes the model's output token by token, so text and tool calls appear as they happen instead of arriving in one final block.",
+  },
+  {
+    name: "Rendered loop events",
+    what:
+      "Surfaces every step the loop takes: each tool call, its arguments, and its result. This is what lets you watch the work.",
+  },
+  {
+    name: "Human-in-the-loop gates",
+    what:
+      "Pauses before consequential tools to ask permission, and lets you interrupt mid-run to redirect.",
+  },
+  {
+    name: "Duplex transport",
+    what:
+      "A two-way channel: your input flows in, a stream of events flows out, with the loop (core) kept separate from the renderer (the UI).",
+  },
+];
+---
+
+<div class="not-prose my-2 overflow-x-auto">
+  <table class="w-full border-collapse text-left text-sm">
+    <caption class="sr-only">
+      What the interactive wrapper adds on top of the bare agent loop
+    </caption>
+    <thead>
+      <tr class="border-b-2 border-harness/40">
+        <th scope="col" class="py-2 pr-4 font-700 text-harness">Wrapper layer</th>
+        <th scope="col" class="py-2 font-700 text-harness">What it adds to the loop</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        layers.map((l) => (
+          <tr class="border-b border-hairline align-top">
+            <th
+              scope="row"
+              class="py-3 pr-4 font-600 whitespace-nowrap text-ink"
+            >
+              {l.name}
+            </th>
+            <td class="py-3 text-muted">{l.what}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

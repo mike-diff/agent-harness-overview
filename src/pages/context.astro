@@ -1,0 +1,193 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import DiagramBand from "../components/DiagramBand.astro";
+import WindowAnatomy from "../components/WindowAnatomy.astro";
+import ContextWindow from "../components/ContextWindow.astro";
+
+const title = "The context window · harness/agent";
+const description =
+  "An overview of the context window in an agent harness: what it is, what fills it, why it fills up, what breaks when it is full, and how a harness keeps it lean.";
+
+const failures: { mode: string; what: string }[] = [
+  {
+    mode: "Forgetting",
+    what: "An over-limit call simply fails, so the harness must drop or compact old turns first. Whatever they held, the agent forgets.",
+  },
+  {
+    mode: "Cost and latency",
+    what: "Every call carries the whole window, and a larger one is slower and pricier to process. A bloated context is expensive and sluggish.",
+  },
+  {
+    mode: "Degradation",
+    what: "Even within the limit, models attend less reliably to the middle of a very large context. More is not always better; signal gets lost in noise.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="canvas pt-[clamp(2.5rem,7vw,5.5rem)] pb-20">
+    <!-- ───────────────────────── Hero ───────────────────────── -->
+    <p class="eyebrow eyebrow-harness">The context window</p>
+    <h1 class="hero-title feature">
+      Everything an agent knows fits in one window.
+    </h1>
+    <p class="standfirst feature">
+      The context window is the finite span of text a model can take in at once.
+      For an agent it is working memory, running cost, and hard ceiling, all at
+      the same time.
+    </p>
+    <hr class="rule feature" />
+
+    <p>
+      A model has no memory between calls. Whatever the agent knows right now, it
+      knows because it is sitting in the context window: the block of text handed
+      to the model for this one turn. Understand the window and you understand
+      most of what makes agents hard.
+    </p>
+
+    <!-- ──────────────────── What it is ──────────────────── -->
+    <Section
+      eyebrow="The basics"
+      accent="harness"
+      id="what"
+      title="A fixed budget, and the only memory there is"
+    >
+      <p class="lede">
+        The window is measured in tokens, the small chunks a model reads text
+        in; one token is roughly three-quarters of a word, so this page is about
+        two thousand of them. The budget is fixed: a model might take a few
+        hundred thousand tokens at once, some a million, and not one more.
+        Everything the agent is aware of has to fit inside it: who it is, what
+        has happened, what it can do, and whatever it has looked up. Nothing
+        outside the window exists, as far as the model is concerned.
+      </p>
+      <p>
+        Because the model is stateless, the window is the only memory the agent
+        has out of the box; anything more durable, the harness has to provide
+        (the subject of the memory page). The harness rebuilds the window every
+        turn, and that rebuilt block is the agent's entire mind for that step.
+      </p>
+    </Section>
+
+    <DiagramBand
+      id="anatomy"
+      eyebrow="Anatomy"
+      title="What fills the window"
+      class="full"
+    >
+      <WindowAnatomy />
+    </DiagramBand>
+
+    <!-- ──────────────── It fills up ──────────────── -->
+    <Section
+      eyebrow="The core tension"
+      accent="harness"
+      id="fills"
+      title="It fills up, and that is the whole problem"
+    >
+      <p class="lede">
+        A session has no natural length, but the window does. Every turn adds
+        more: the user's message, the agent's reasoning, each tool call, and
+        every tool result. And tool results are the quiet giant. One read of a
+        long file, or one noisy command, can dump thousands of tokens into the
+        window at once.
+      </p>
+      <p>
+        So the window fills, often faster than you would expect. And here is the
+        part that stings: every call carries the entire window. Providers soften
+        this with prompt caching, which discounts the unchanged prefix of the
+        conversation (and is exactly why harnesses append to history rather than
+        rearrange it), but a context half full of stale tool output is still
+        money and latency spent on every turn until something clears it.
+      </p>
+    </Section>
+
+    <!-- ──────────────── What breaks ──────────────── -->
+    <Section
+      eyebrow="When it is full"
+      accent="harness"
+      id="limits"
+      title="Three things break, in order of how much they hurt"
+    >
+      <p class="lede">
+        A full window is not a clean error you can catch. It degrades the agent
+        in three distinct ways, and the worst one is the one you cannot see.
+      </p>
+    </Section>
+
+    <div class="popout">
+      <table class="w-full border-collapse text-left text-sm">
+        <caption class="sr-only">What goes wrong when the context window fills</caption>
+        <thead>
+          <tr class="border-b-2 border-harness/40">
+            <th scope="col" class="py-2 pr-4 font-700 text-harness">Failure mode</th>
+            <th scope="col" class="py-2 font-700 text-harness">What happens</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            failures.map((f) => (
+              <tr class="border-b border-hairline align-top">
+                <th scope="row" class="py-3 pr-4 font-600 whitespace-nowrap text-ink">
+                  {f.mode}
+                </th>
+                <td class="py-3 text-muted">{f.what}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ──────────────── Keeping it lean ──────────────── -->
+    <Section
+      eyebrow="The job"
+      accent="harness"
+      id="manage"
+      title="Keeping the window lean"
+    >
+      <p class="lede">
+        The job, then, is to keep the live window small and relevant. Drop the
+        oldest turns when they stop mattering. Summarize a long history into a
+        short recap. Offload bulky detail to files and pull it back only when it
+        is needed.
+      </p>
+      <p>
+        The art is deciding what to cut without losing the one thing that
+        mattered. Done well it is invisible and the agent works for hours. Done
+        badly it quietly forgets the instruction you gave it twenty turns ago.
+      </p>
+    </Section>
+
+    <DiagramBand class="full"><ContextWindow /></DiagramBand>
+
+    <!-- ──────────────────────── Takeaway ──────────────────────── -->
+    <p>
+      The context window is the central constraint of agent design. The model is
+      rented and fixed; the window is the one lever you fully control. Most of
+      building a good agent is deciding, turn after turn, what earns a place in
+      it.
+    </p>
+    <p class="flex flex-wrap gap-x-6 gap-y-2">
+      <a
+        href="/memory"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Next: memory, the other half
+      </a>
+      <a
+        href="/primitives"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        How the harness assembles and manages it
+      </a>
+      <a
+        href="/"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Back to the overview
+      </a>
+    </p>
+  </article>
+</BaseLayout>

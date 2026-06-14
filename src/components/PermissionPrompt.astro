@@ -1,0 +1,24 @@
+---
+/**
+ * The gate, made concrete: an approval prompt for a mutating action. A
+ * read-only call would never reach this; bash does. Buttons are illustrative.
+ */
+---
+
+<figure class="mx-auto max-w-md">
+  <div class="rounded-xl border-2 border-solid border-agent/50 bg-paper p-5">
+    <p class="text-sm text-muted">The agent wants to run:</p>
+    <p class="mt-2 rounded-md bg-paper-sunk px-3 py-2 font-[family-name:var(--font-mono)] text-sm text-agent">
+      bash · rm -rf build/
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2 font-[family-name:var(--font-mono)] text-xs" aria-hidden="true">
+      <span class="rounded-md border border-hairline px-3 py-1.5 text-ink">Allow once</span>
+      <span class="rounded-md border border-hairline px-3 py-1.5 text-ink">Allow always</span>
+      <span class="rounded-md border border-agent/60 bg-agent-tint/40 px-3 py-1.5 text-agent">Deny</span>
+    </div>
+  </div>
+  <figcaption class="mx-auto mt-3 max-w-prose text-center text-sm text-muted">
+    A mutating action hits the gate. A routine read or search rarely would;
+    bash always can.
+  </figcaption>
+</figure>

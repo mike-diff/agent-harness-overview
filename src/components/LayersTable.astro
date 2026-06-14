@@ -1,0 +1,66 @@
+---
+/**
+ * The generic-harness-vs-coding-agent layers table (source §3) as a real table.
+ * The final "Feedback loop" row carries the key insight (tests = ground truth).
+ */
+const layers: { layer: string; generic: string; coding: string; key?: boolean }[] = [
+  {
+    layer: "Tools",
+    generic: "“some functions”",
+    coding: "read / search / edit / write files, run shell, run tests, git",
+  },
+  {
+    layer: "Environment",
+    generic: "“where tools run”",
+    coding: "a real codebase + filesystem + working compiler / test runner",
+  },
+  {
+    layer: "System prompt",
+    generic: "“you are an agent”",
+    coding:
+      "“you are an expert engineer; match existing patterns; verify changes compile”",
+  },
+  {
+    layer: "Feedback loop",
+    generic: "observe tool result",
+    coding: "the code either compiles and passes tests, or it doesn't",
+    key: true,
+  },
+];
+---
+
+<div class="not-prose my-2 overflow-x-auto">
+  <table class="w-full border-collapse text-left text-sm">
+    <caption class="sr-only">
+      How a coding agent specializes each layer of a generic harness
+    </caption>
+    <thead>
+      <tr class="border-b-2 border-agent/40">
+        <th scope="col" class="py-2 pr-4 font-700 text-agent">Layer</th>
+        <th scope="col" class="py-2 pr-4 font-700 text-muted">Generic harness</th>
+        <th scope="col" class="py-2 font-700 text-agent">Coding agent</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        layers.map((row) => (
+          <tr
+            class:list={[
+              "border-b border-hairline align-top",
+              row.key && "bg-agent-tint/50",
+            ]}
+          >
+            <th
+              scope="row"
+              class="py-3 pr-4 font-600 whitespace-nowrap text-ink"
+            >
+              {row.layer}
+            </th>
+            <td class="py-3 pr-4 text-muted">{row.generic}</td>
+            <td class="py-3 text-ink">{row.coding}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

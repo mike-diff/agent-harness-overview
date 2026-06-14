@@ -1,0 +1,39 @@
+---
+/**
+ * The safe-to-powerful axis. read / write / edit cluster at the narrow, safe
+ * end; bash sits alone at the general, powerful end. Makes the "escape hatch"
+ * point visual: bash can do everything the others can, which is exactly why the
+ * narrower tools are worth having.
+ */
+---
+
+<figure class="mx-auto max-w-2xl">
+  <div class="flex items-center justify-between font-[family-name:var(--font-mono)] text-[0.65rem] font-700 tracking-wide uppercase">
+    <span class="text-muted">structured · narrow · predictable</span>
+    <span class="text-ink">general · powerful · broad</span>
+  </div>
+
+  <div class="relative my-4 h-0.5 rounded bg-hairline" aria-hidden="true">
+    <span class="absolute top-1/2 -left-1 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-muted"></span>
+    <span class="absolute top-1/2 -right-1 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-agent"></span>
+  </div>
+
+  <div class="flex items-start justify-between gap-4">
+    <ul class="flex flex-wrap gap-1.5" aria-label="structured tools">
+      <li class="chip chip-agent">read</li>
+      <li class="chip chip-agent">search</li>
+      <li class="chip chip-agent">write</li>
+      <li class="chip chip-agent">edit</li>
+    </ul>
+    <ul aria-label="powerful tool">
+      <li class="chip chip-agent">bash</li>
+    </ul>
+  </div>
+
+  <figcaption class="mx-auto mt-6 max-w-prose text-center text-sm text-muted">
+    bash sits at the powerful end: it can already do everything the other four
+    can. The narrow tools exist because a typed, single-purpose action is safer
+    to run, easier to validate, and easier for the model to use without making a
+    mess.
+  </figcaption>
+</figure>

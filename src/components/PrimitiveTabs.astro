@@ -1,0 +1,268 @@
+---
+/**
+ * Vertical-tabs (master-detail) widget for the five primitives. Buttons on the
+ * left, the selected primitive's content on the right. Proper ARIA tablist with
+ * click + arrow-key navigation. Progressive enhancement: the `.js`-gated rule in
+ * global.css hides inactive panels only when JavaScript is present, so a no-JS
+ * visitor still sees every panel stacked.
+ */
+import ContextStack from "./ContextStack.astro";
+import ToolCallFlow from "./ToolCallFlow.astro";
+import LoopDiagram from "./LoopDiagram.astro";
+import ContextWindow from "./ContextWindow.astro";
+
+const tabs: { num: string; id: string; name: string }[] = [
+  { num: "01", id: "context", name: "Context assembly" },
+  { num: "02", id: "tools", name: "Tool calling" },
+  { num: "03", id: "loop", name: "The loop" },
+  { num: "04", id: "environment", name: "Execution environment" },
+  { num: "05", id: "management", name: "Context management" },
+];
+
+const envConcerns: { concern: string; what: string }[] = [
+  {
+    concern: "Isolation",
+    what: "Run tools in a sandbox or container so a mistake cannot reach the host.",
+  },
+  {
+    concern: "Permissions",
+    what: "Gate consequential actions (writes, shell, network) behind a policy or human approval.",
+  },
+  {
+    concern: "Secrets",
+    what: "Keep credentials out of the model's context; inject them only at the point of execution.",
+  },
+  {
+    concern: "Reproducibility",
+    what: "A known, consistent environment so the same action behaves the same way every run.",
+  },
+];
+
+const panelHeading = "mb-5 max-w-none text-[clamp(1.8rem,3vw,2.4rem)] font-600";
+const prose = "max-w-[42rem] space-y-4 text-base leading-relaxed text-ink";
+const figureCard =
+  "mt-8 rounded-2xl border border-hairline bg-paper-sunk/60 p-5 md:p-7";
+---
+
+<div
+  data-tabs
+  data-tabs-scroll
+  class="feature scroll-mt-20 md:grid md:grid-cols-[13.5rem_1fr] md:gap-8 lg:gap-12"
+>
+  {/* ── Left: the buttons ── */}
+  <div
+    role="tablist"
+    aria-label="The five primitives"
+    aria-orientation="vertical"
+    class="mb-8 flex gap-2 overflow-x-auto pb-1 md:mb-0 md:flex-col md:overflow-visible md:pb-0 md:sticky md:top-24 md:self-start"
+  >
+    {
+      tabs.map((t, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${t.id}`}
+          aria-controls={`panel-${t.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          class="shrink-0 rounded-lg border border-hairline bg-paper px-4 py-3 text-left transition-colors hover:border-harness/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-harness aria-selected:border-harness aria-selected:bg-harness-tint/40"
+        >
+          <span class="block font-[family-name:var(--font-mono)] text-[0.65rem] font-700 tracking-wide text-harness uppercase">
+            Primitive {t.num}
+          </span>
+          <span class="mt-0.5 block font-[family-name:var(--font-display)] text-base font-600 whitespace-nowrap text-ink md:whitespace-normal">
+            {t.name}
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  {/* ── Right: the panels ── */}
+  <div>
+    {/* 01 */}
+    <div
+      role="tabpanel"
+      id="panel-context"
+      aria-labelledby="tab-context"
+      class="primitive-panel"
+      data-active
+    >
+      <p class="eyebrow eyebrow-harness mb-2">Primitive 01</p>
+      <h2 class={panelHeading}>Context assembly</h2>
+      <div class={prose}>
+        <p class="lede">
+          The model is stateless. It remembers nothing between calls. So on every
+          single turn, the harness rebuilds the entire text the model sees, from
+          scratch. That assembled bundle is the model's whole world for that step.
+        </p>
+        <p>
+          Four things go into it: the <strong class="text-ink">system prompt</strong>
+          (who the agent is and the rules it follows), the
+          <strong class="text-ink">conversation history</strong> (what has
+          happened so far), the <strong class="text-ink">tool schemas</strong>
+          (what it is allowed to do), and any
+          <strong class="text-ink">retrieved data</strong> pulled in for the task.
+        </p>
+        <p>
+          This is where most agent quality lives. Too little and the model is
+          blind; too much and it drowns, loses the thread, and costs more. The
+          hard part is relevance: deciding, every turn, what deserves the model's
+          limited attention.
+        </p>
+      </div>
+      <div class={figureCard}><ContextStack /></div>
+    </div>
+
+    {/* 02 */}
+    <div
+      role="tabpanel"
+      id="panel-tools"
+      aria-labelledby="tab-tools"
+      class="primitive-panel"
+    >
+      <p class="eyebrow eyebrow-harness mb-2">Primitive 02</p>
+      <h2 class={panelHeading}>Tool calling</h2>
+      <div class={prose}>
+        <p class="lede">
+          A model can only emit text. Tool calling is the protocol that turns some
+          of that text into action. The harness advertises each tool as a schema:
+          a name, a description, and typed parameters. Those schemas go into the
+          context, so the model knows a tool only by how you describe it.
+        </p>
+        <p>
+          When the model wants to act, it does not reply with prose. It emits a
+          structured call: which tool, and what arguments. The harness validates
+          it, runs it, and hands back a structured result, which becomes part of
+          the context on the next turn.
+        </p>
+        <p>
+          Because the model sees tools only through their schemas,
+          <strong class="text-ink">tool design is prompt design</strong>. A vague
+          description is a bug the model will trip over. The other half of the
+          work is defensive: validating arguments and returning errors the model
+          can actually recover from.
+        </p>
+      </div>
+      <div class={figureCard}><ToolCallFlow /></div>
+    </div>
+
+    {/* 03 */}
+    <div
+      role="tabpanel"
+      id="panel-loop"
+      aria-labelledby="tab-loop"
+      class="primitive-panel"
+    >
+      <p class="eyebrow eyebrow-harness mb-2">Primitive 03</p>
+      <h2 class={panelHeading}>The loop</h2>
+      <div class={prose}>
+        <p class="lede">
+          The loop is the control flow that turns one response into many steps.
+          Assemble the context, call the model, and check the reply: if it asked
+          to use tools (it can ask for several at once, alongside its own
+          commentary), run them, append the results, and go around again. A
+          reply with no tool calls means it is finished.
+        </p>
+        <p>
+          A single model call is one step of thinking. The loop is what lets an
+          agent take dozens of steps toward a goal without a human in the middle:
+          read a file, run a test, see the failure, edit, re-run.
+        </p>
+        <p>
+          The hard part is knowing when to stop, and making sure it does. Stop
+          conditions, step and cost ceilings, and guards against a model that
+          loops forever are what separate a robust loop from a runaway one.
+        </p>
+      </div>
+      <div class={figureCard}>
+        <div class="mx-auto max-w-sm"><LoopDiagram /></div>
+      </div>
+    </div>
+
+    {/* 04 */}
+    <div
+      role="tabpanel"
+      id="panel-environment"
+      aria-labelledby="tab-environment"
+      class="primitive-panel"
+    >
+      <p class="eyebrow eyebrow-harness mb-2">Primitive 04</p>
+      <h2 class={panelHeading}>The execution environment</h2>
+      <div class={prose}>
+        <p class="lede">
+          Tools have to run somewhere. The execution environment is that
+          somewhere: the shell, the filesystem, the network, the APIs the tools
+          reach, and the boundary drawn around them. It defines both what the
+          agent can do and how much damage it can do.
+        </p>
+        <p>
+          This is the primitive with the highest stakes. A coding agent with real
+          shell access can delete files or push code; an environment without
+          limits is an agent without limits. Isolation, permissioning, and
+          careful secret handling are what keep capability from becoming
+          catastrophe.
+        </p>
+      </div>
+      <div class={figureCard}>
+        <table class="w-full border-collapse text-left text-sm">
+          <caption class="sr-only">
+            What the execution environment has to get right
+          </caption>
+          <thead>
+            <tr class="border-b-2 border-harness/40">
+              <th scope="col" class="py-2 pr-4 font-700 text-harness">Concern</th>
+              <th scope="col" class="py-2 font-700 text-harness">What it means</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              envConcerns.map((c) => (
+                <tr class="border-b border-hairline align-top">
+                  <th scope="row" class="py-3 pr-4 font-600 whitespace-nowrap text-ink">
+                    {c.concern}
+                  </th>
+                  <td class="py-3 text-muted">{c.what}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {/* 05 */}
+    <div
+      role="tabpanel"
+      id="panel-management"
+      aria-labelledby="tab-management"
+      class="primitive-panel"
+    >
+      <p class="eyebrow eyebrow-harness mb-2">Primitive 05</p>
+      <h2 class={panelHeading}>Context management</h2>
+      <div class={prose}>
+        <p class="lede">
+          The context window is finite. Agent sessions are not. Every turn appends
+          more, the history only grows, and eventually it will not fit. Context
+          management is how the harness keeps the conversation inside the window
+          without losing the plot.
+        </p>
+        <p>
+          There are three moves. <strong class="text-ink">Truncate</strong>: drop
+          the oldest turns and hope they did not matter.
+          <strong class="text-ink">Summarize</strong>: compact a long history into
+          a shorter recap that preserves the gist.
+          <strong class="text-ink">Offload</strong>: push detail out to files or
+          external memory and pull it back only when it is needed.
+        </p>
+        <p>
+          The hard part is choosing what to compress without throwing away the one
+          detail that mattered. Done well, it is invisible and the agent works for
+          hours. Done badly, the agent quietly forgets the thing you told it
+          twenty turns ago.
+        </p>
+      </div>
+      <div class={figureCard}><ContextWindow /></div>
+    </div>
+  </div>
+</div>

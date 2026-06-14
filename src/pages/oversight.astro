@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import DiagramBand from "../components/DiagramBand.astro";
+import AutonomyDial from "../components/AutonomyDial.astro";
+import PermissionPrompt from "../components/PermissionPrompt.astro";
+
+const title = "Oversight · harness/agent";
+const description =
+  "Oversight is the harness deciding how much autonomy an agent gets: what it does freely, what waits for human approval, and what it can never do. The autonomy dial and where the gates go.";
+
+const modes: { mode: string; means: string; best: string }[] = [
+  {
+    mode: "Ask first",
+    means: "The agent proposes every action and waits for your yes.",
+    best: "High-stakes work, or an agent you do not yet trust.",
+  },
+  {
+    mode: "Auto-approve safe",
+    means: "Read-only actions run freely; only mutating ones pause for approval.",
+    best: "The common default: fast on looking, careful on changing.",
+  },
+  {
+    mode: "Plan, then run",
+    means: "The agent writes a plan, you approve it, then it executes without further gates.",
+    best: "Bigger tasks where you want to vet the approach, not every step.",
+  },
+  {
+    mode: "Full auto",
+    means: "No gates; the agent runs to completion on its own.",
+    best: "Trusted, well-sandboxed, low-stakes, or unattended runs.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="canvas pt-[clamp(2.5rem,7vw,5.5rem)] pb-20">
+    <p class="eyebrow eyebrow-harness">Oversight</p>
+    <h1 class="hero-title feature">How much rope do you give it?</h1>
+    <p class="standfirst feature">
+      An agent can change real files and run real commands. Oversight is the
+      harness deciding what it does freely, what waits for a human, and what it
+      can never do at all.
+    </p>
+    <hr class="rule feature" />
+
+    <p>
+      Autonomy is a dial, not a switch. At one end you approve every action; at
+      the other the agent runs unattended. Most real agents sit somewhere in
+      between, and where they sit is a deliberate choice.
+    </p>
+
+    <Section
+      eyebrow="The dial"
+      accent="harness"
+      id="dial"
+      title="From approve-everything to no-gates"
+    >
+      <p class="lede">
+        At the manual end, the agent proposes and you approve every step. Slower,
+        but you see everything. At the autonomous end, it runs to completion with
+        no gates. Faster, but you are trusting it completely. In between are the
+        useful modes: approve only the risky actions, or have it plan first and
+        approve the plan, then let it execute.
+      </p>
+    </Section>
+
+    <DiagramBand class="full"><AutonomyDial /></DiagramBand>
+
+    <Section
+      eyebrow="The modes"
+      accent="harness"
+      id="modes"
+      title="Where the dial can sit"
+    >
+      <p class="lede">
+        The dial is not really continuous; it has a few named settings, and most
+        harnesses let you pick one per kind of action.
+      </p>
+    </Section>
+
+    <div class="popout">
+      <table class="w-full border-collapse text-left text-sm">
+        <caption class="sr-only">Common permission modes and when to use them</caption>
+        <thead>
+          <tr class="border-b-2 border-harness/40">
+            <th scope="col" class="py-2 pr-4 font-700 text-harness">Mode</th>
+            <th scope="col" class="py-2 pr-4 font-700 text-harness">What it means</th>
+            <th scope="col" class="py-2 font-700 text-harness">Best for</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            modes.map((m) => (
+              <tr class="border-b border-hairline align-top">
+                <th scope="row" class="py-3 pr-4 font-600 whitespace-nowrap text-ink">
+                  {m.mode}
+                </th>
+                <td class="py-3 pr-4 text-muted">{m.means}</td>
+                <td class="py-3 text-ink">{m.best}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      And gates are only half of staying in control. The other half is being
+      able to see what the agent did, with a log of every action, and to stop it
+      mid-run when it heads the wrong way. Permission, transparency, and
+      interruption together are what make autonomy safe to grant.
+    </p>
+
+    <Section
+      eyebrow="The gates"
+      accent="harness"
+      id="gates"
+      title="Where a human gets a say"
+    >
+      <p class="lede">
+        The natural place to put a gate is the read-only vs mutating line.
+        Looking at the codebase changes nothing, so it never needs approval.
+        Writing, editing, and running shell commands can do damage, so those are
+        what pause for a human or a policy. Around all of it sits the sandbox, a
+        walled-off slice of the machine where commands cannot touch the real
+        system: the boundary the agent cannot cross no matter what it is
+        approved to do.
+      </p>
+      <p>
+        That is the trust-versus-speed dial made concrete. Too many gates and the
+        agent is not really autonomous; too few and a single wrong action can do
+        real harm. Tuning it is one of the central jobs of building a harness.
+      </p>
+    </Section>
+
+    <PermissionPrompt />
+
+    <p>
+      Oversight is not a feature you bolt on at the end. It is the policy that
+      decides whether you can actually trust the agent to run, and it is woven
+      through the tools it has and the environment it runs in.
+    </p>
+    <p class="flex flex-wrap gap-x-6 gap-y-2">
+      <a
+        href="/subagents"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Next: subagents
+      </a>
+      <a
+        href="/tools"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Read-only vs mutating tools
+      </a>
+      <a
+        href="/primitives"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        The execution environment
+      </a>
+      <a
+        href="/"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Back to the overview
+      </a>
+    </p>
+  </article>
+</BaseLayout>

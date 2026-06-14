@@ -1,0 +1,7 @@
+# Allow these dependencies to run their install build scripts (pnpm blocks them by default).
+# esbuild + sharp: needed by the Astro/Vite production build.
+# workerd: Cloudflare's local runtime, needed by `wrangler pages dev`.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true

@@ -1,0 +1,26 @@
+---
+/**
+ * The thesis, shown in action: one pass of the loop closing against ground
+ * truth. Edit, test red, edit again, test green, done. Mono transcript styled
+ * like DelegationTranscript / MemoryExample.
+ */
+---
+
+<figure class="mx-auto max-w-xl">
+  <p class="mb-2 font-[family-name:var(--font-mono)] text-[0.65rem] font-700 tracking-wide text-agent uppercase">
+    the loop, closing against tests
+  </p>
+  <div class="space-y-1.5 rounded-xl border border-hairline bg-paper p-4 font-[family-name:var(--font-mono)] text-xs">
+    <p class="text-ink">read {`{`} path: "auth.ts" {`}`}</p>
+    <p class="text-ink">edit {`{`} path: "auth.ts", old: "==", new: "===" {`}`}</p>
+    <p class="text-ink">bash {`{`} command: "npm test" {`}`}</p>
+    <p class="text-agent">→ FAIL · 11 of 12 passed · "rejects expired tokens"</p>
+    <p class="text-ink">edit {`{`} path: "auth.ts", old: "expiry &gt;", new: "expiry &gt;=" {`}`}</p>
+    <p class="text-ink">bash {`{`} command: "npm test" {`}`}</p>
+    <p class="text-harness">→ PASS · 12 of 12 passed · no tool calls in reply · done</p>
+  </div>
+  <figcaption class="mx-auto mt-3 max-w-prose text-center text-sm text-muted">
+    Sees red, fixes, sees green. The environment told it when it was wrong; no
+    human had to.
+  </figcaption>
+</figure>

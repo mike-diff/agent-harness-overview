@@ -1,0 +1,46 @@
+---
+/**
+ * Primitive 01 diagram: the four inputs the harness assembles into the context
+ * on every turn, merging into the single bundle the model sees (teal dashed,
+ * echoing the harness core), then the model call.
+ */
+const inputs: { label: string; note: string }[] = [
+  { label: "system prompt", note: "who the agent is, the rules" },
+  { label: "conversation history", note: "everything so far" },
+  { label: "tool schemas", note: "what it may do" },
+  { label: "retrieved data", note: "files, search, docs" },
+];
+---
+
+<figure class="mx-auto max-w-xl">
+  <figcaption class="mb-4 text-center text-sm text-muted">
+    Rebuilt from scratch on every turn
+  </figcaption>
+  <ul class="space-y-2">
+    {
+      inputs.map((i) => (
+        <li class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-lg border border-hairline bg-paper px-4 py-2.5">
+          <span class="font-[family-name:var(--font-mono)] text-sm font-700 text-ink">
+            {i.label}
+          </span>
+          <span class="text-xs text-muted">{i.note}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="my-3 text-center text-xl text-muted" aria-hidden="true">↓</p>
+
+  <div
+    class="rounded-xl border-2 border-dashed border-harness bg-harness-tint/40 px-4 py-3 text-center"
+  >
+    <p class="font-[family-name:var(--font-mono)] text-xs font-700 tracking-wide text-harness uppercase">
+      the assembled context
+    </p>
+    <p class="mt-1 text-sm text-muted">the model's entire world for this turn</p>
+  </div>
+
+  <p class="my-3 text-center text-xl text-muted" aria-hidden="true">↓</p>
+
+  <p class="text-center text-sm font-600 text-ink">call the model</p>
+</figure>

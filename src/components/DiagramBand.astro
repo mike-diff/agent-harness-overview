@@ -1,0 +1,51 @@
+---
+/**
+ * Shared full-bleed "figure band" for the page's three diagram moments:
+ * the tools wrapper, the session wrapper, and the capstone matrix. One visual
+ * rule for all three so they read as a deliberate set, not one-off graphics.
+ *
+ * Place as a direct child of `.canvas` with class="full" so it spans edge to
+ * edge. Pass `eyebrow`, `title`, optional `intro` slot, and the diagram as the
+ * default slot.
+ */
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  id?: string;
+  class?: string;
+}
+const { eyebrow, title, id, class: className } = Astro.props;
+const hasIntro = Astro.slots.has("intro");
+---
+
+<section
+  aria-labelledby={title ? id : undefined}
+  class:list={[
+    className,
+    "border-y border-hairline bg-paper-sunk/70 px-[clamp(1.25rem,5vw,4rem)] py-[clamp(2.5rem,6vw,5rem)]",
+  ]}
+>
+  <div class="mx-auto max-w-5xl">
+    {eyebrow && <p class="eyebrow mb-2 text-center">{eyebrow}</p>}
+    {
+      title && (
+        <h2
+          id={id}
+          class="mx-auto max-w-2xl text-center text-[clamp(1.6rem,3vw,2.4rem)] font-600 text-balance"
+        >
+          {title}
+        </h2>
+      )
+    }
+    {
+      hasIntro && (
+        <p class="mx-auto mt-3 mb-10 max-w-prose text-center text-base text-muted">
+          <slot name="intro" />
+        </p>
+      )
+    }
+    <div class:list={[!hasIntro && (title || eyebrow) && "mt-10"]}>
+      <slot />
+    </div>
+  </div>
+</section>

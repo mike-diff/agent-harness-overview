@@ -1,0 +1,29 @@
+---
+/**
+ * The autonomy dial: from fully manual (approve everything) to fully autonomous
+ * (no gates), with the common permission modes marked along the way. Same
+ * spectrum device as the tools page, applied to oversight.
+ */
+const modes = ["ask first", "auto-approve safe", "plan, then run", "full auto"];
+---
+
+<figure class="mx-auto max-w-2xl">
+  <div class="flex items-center justify-between font-[family-name:var(--font-mono)] text-[0.65rem] font-700 tracking-wide uppercase">
+    <span class="text-muted">manual · approve everything</span>
+    <span class="text-ink">autonomous · no gates</span>
+  </div>
+
+  <div class="relative my-4 h-0.5 rounded bg-hairline" aria-hidden="true">
+    <span class="absolute top-1/2 -left-1 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-muted"></span>
+    <span class="absolute top-1/2 -right-1 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-ink"></span>
+  </div>
+
+  <ul class="flex flex-wrap items-center justify-between gap-2" aria-label="permission modes">
+    {modes.map((m) => <li class="chip">{m}</li>)}
+  </ul>
+
+  <figcaption class="mx-auto mt-6 max-w-prose text-center text-sm text-muted">
+    Slide toward manual for trust and control, toward autonomous for speed. The
+    harness builder picks where the dial sits, and which actions move it.
+  </figcaption>
+</figure>

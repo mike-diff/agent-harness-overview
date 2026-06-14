@@ -1,0 +1,56 @@
+---
+/**
+ * The reusable "harness core" box: the SAME identical unit that every agent
+ * wraps. Rendered standalone, nested inside a coding agent, and as siblings.
+ * `compact` shrinks it for the sibling row.
+ */
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const primitives = [
+  "context",
+  "tool-calling",
+  "the loop",
+  "exec env",
+  "ctx mgmt",
+];
+---
+
+<div
+  class:list={[
+    "rounded-lg border-2 border-dashed border-harness bg-harness-tint/40",
+    compact ? "p-3" : "p-4",
+  ]}
+>
+  <p
+    class:list={[
+      "mb-2 font-[family-name:var(--font-mono)] font-700 tracking-wide text-harness uppercase",
+      compact ? "text-[0.65rem]" : "text-xs",
+    ]}
+  >
+    harness core
+  </p>
+  {
+    !compact && (
+      <p class="mb-3 text-xs text-muted">
+        a model (the brain) + the loop that makes it act
+      </p>
+    )
+  }
+  <ul class="flex flex-wrap gap-1.5" aria-label="harness primitives">
+    {
+      primitives.map((p) => (
+        <li
+          class:list={[
+            "chip chip-harness",
+            compact && "text-[0.6rem]",
+          ]}
+        >
+          {p}
+        </li>
+      ))
+    }
+  </ul>
+</div>

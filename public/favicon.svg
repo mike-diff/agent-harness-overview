@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="harness slash agent mark">
+  <defs>
+    <clipPath id="round"><rect width="32" height="32" rx="6.5"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="32" height="32" fill="#faf8f4"/>
+    <!-- harness (deep teal), upper-left -->
+    <path d="M0 0H32L0 32Z" fill="#0d5b54"/>
+    <!-- agent (burnt rust), lower-right -->
+    <path d="M32 0V32H0Z" fill="#a83a14"/>
+    <!-- the slash that divides them -->
+    <path d="M3 29 29 3" stroke="#faf8f4" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

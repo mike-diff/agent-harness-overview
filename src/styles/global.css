@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+/*
+  Design tokens + editorial layout system for the agent-harness explainer.
+  Direction: a warm-paper long-read (magazine/essay). Tailwind v4 CSS-first
+  @theme, reusable across future routes (/harness, /coding-agent).
+*/
+@theme {
+  /* Warm-paper palette: flat, no gradients, no blue→purple */
+  --color-paper: #faf8f4;
+  --color-paper-sunk: #f3efe7;
+  --color-ink: #26241f;
+  --color-muted: #5c574f;
+  --color-hairline: #e3ddd1;
+
+  /* Two deliberate accent colors (both ≥4.5:1 on --color-paper) */
+  --color-harness: #0d5b54; /* deep teal, 7.49:1 on paper */
+  --color-harness-tint: #e4efed; /* subtle fill for harness chips/boxes */
+  --color-agent: #a83a14; /* burnt rust, 6.04:1 on paper */
+  --color-agent-tint: #f6e7df; /* subtle fill for coding-agent shell */
+
+  /* Editorial type: characterful display serif + screen body serif.
+     Loaded via Google Fonts; graceful serif fallbacks if they never load. */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, serif;
+  --font-body: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman",
+    serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo",
+    "Consolas", monospace;
+
+  /* Modular type scale (~1.25) anchored at 18px body for long-form reading */
+  --text-base: 1.125rem; /* 18px */
+  --text-base--line-height: 1.65;
+  --text-lg: 1.4rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.1rem;
+  --text-3xl: 2.6rem;
+
+  /* Reading + layout measures */
+  --container-prose: 66ch;
+}
+
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.08;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------------------------ *
+ * Editorial full-bleed content grid.
+ *
+ * One grid spans the page. Children sit in the reading `content` column
+ * by default; opt into wider bands with `.feature` or `.full`.
+ * Responsive by construction (min()/minmax), no width media queries.
+ * ------------------------------------------------------------------ */
+.canvas {
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --measure: 44rem; /* reading column, ~72ch */
+  --popout: 52rem; /* tables: just a step wider than prose */
+  --feature: 66rem; /* splits, two-column prose, hero */
+
+  /* Four graduated tiers (content -> popout -> feature -> full) so figures
+     never jump straight from the reading measure to edge-to-edge. */
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [feature-start] minmax(0, calc((var(--feature) - var(--popout)) / 2))
+    [popout-start] minmax(0, calc((var(--popout) - var(--measure)) / 2))
+    [content-start] min(var(--measure), 100% - var(--gutter) * 2)
+    [content-end] minmax(0, calc((var(--popout) - var(--measure)) / 2))
+    [popout-end] minmax(0, calc((var(--feature) - var(--popout)) / 2))
+    [feature-end] minmax(var(--gutter), 1fr) [full-end];
+}
+.canvas > * {
+  grid-column: content;
+}
+.canvas > .popout {
+  grid-column: popout;
+}
+.canvas > .feature {
+  grid-column: feature;
+}
+.canvas > .full {
+  grid-column: full;
+}
+
+/* Vertical rhythm for direct grid children (margin-based flow) */
+.canvas > * {
+  margin-block: 0;
+}
+.canvas > * + * {
+  margin-top: 1.35rem;
+}
+.canvas > h2,
+.canvas > .eyebrow {
+  margin-top: clamp(2.75rem, 6vw, 4.75rem);
+}
+.canvas > .eyebrow:first-child {
+  margin-top: 0;
+}
+.canvas > .eyebrow + h2 {
+  margin-top: 0.45rem;
+}
+.canvas > .full,
+.canvas > .popout,
+.canvas > .split,
+.canvas > .text-cols,
+.canvas > figure,
+.canvas > .pullquote {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* ---- Editorial typographic roles ---- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.eyebrow-harness {
+  color: var(--color-harness);
+}
+.eyebrow-agent {
+  color: var(--color-agent);
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: -0.022em;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  line-height: 1.45;
+  color: var(--color-muted);
+  max-width: 48ch;
+}
+.section-title {
+  font-size: clamp(1.95rem, 3.2vw, 2.7rem);
+  max-width: 22ch;
+}
+.col-title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 0.75rem;
+}
+
+/* Big full-bleed pull-quote, the "in one line" moment */
+.pullquote {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.55rem, 3.4vw, 2.7rem);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--color-ink);
+  max-width: 22ch;
+  margin-inline: auto;
+  padding-block: clamp(0.5rem, 2vw, 1.5rem);
+}
+.pullquote .accent-harness {
+  color: var(--color-harness);
+}
+.pullquote .accent-agent {
+  color: var(--color-agent);
+}
+
+/* Auto two-column text: a second column appears only when there's room,
+   so short/explanatory prose fills wide screens instead of stretching to
+   an unreadable line length. Collapses to one column on narrow viewports. */
+.text-cols {
+  column-width: 21rem;
+  column-gap: clamp(2rem, 4vw, 3.5rem);
+  text-wrap: pretty;
+}
+.text-cols > :first-child {
+  margin-top: 0;
+}
+.text-cols p + p,
+.split p + p {
+  margin-top: 1rem;
+}
+
+/* Generic two-up split (e.g. prose + table); stacks on small screens. */
+.split {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+@media (min-width: 56rem) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+  .split-aside {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+/* Hairline section divider, used between major movements */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--color-hairline);
+}
+
+/* Drop cap to open the essay, a quiet print flourish */
+.lede::first-letter {
+  font-family: var(--font-display);
+  font-weight: 600;
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.78;
+  padding: 0.06em 0.12em 0 0;
+  color: var(--color-harness);
+}
+
+/* Monospace primitive "chip": subtle tinted bg, light padding, no heavy border */
+.chip {
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  background-color: var(--color-paper-sunk);
+  color: var(--color-ink);
+  padding: 0.12em 0.45em;
+  border-radius: 0.3rem;
+  white-space: nowrap;
+  display: inline-block;
+}
+.chip-harness {
+  background-color: var(--color-harness-tint);
+  color: var(--color-harness);
+}
+.chip-agent {
+  background-color: var(--color-agent-tint);
+  color: var(--color-agent);
+}
+
+/* Tab panels (any tabbed widget): once JS enhances it, only the active panel
+   shows. Without the .js flag (no JavaScript), every panel stays visible so the
+   content is never lost. */
+html.js [role="tabpanel"]:not([data-active]) {
+  display: none;
+}
+
+/* Progressive-reveal entrance for the diagram, gated by motion preference */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    animation: reveal-in 0.6s ease-out forwards;
+  }
+  @keyframes reveal-in {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+/* Without JS / with reduced motion, content is fully visible by default. */

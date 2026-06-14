@@ -1,0 +1,64 @@
+---
+/**
+ * Part 1's loop diagram: the agent loop drawn as a cycle, not a flat list.
+ * Four step nodes flow downward; step 3 branches (text = done, tool call =
+ * continue); a dashed teal return rail on the left loops step 4 back to step 1,
+ * echoing the dashed border of the harness core.
+ */
+const steps: { n: string; label: string; detail: string; branch?: boolean }[] = [
+  { n: "1", label: "Build a prompt", detail: "system + history + available tools" },
+  { n: "2", label: "Call the model", detail: "send the context, get tokens back" },
+  { n: "3", label: "Model replies", detail: "text, tool calls, or both at once", branch: true },
+  { n: "4", label: "Run the tools", detail: "capture the results, append them to history" },
+];
+---
+
+<div class="not-prose relative pl-9">
+  {/* return rail: loops step 4 back up to step 1 */}
+  <div
+    class="pointer-events-none absolute top-4 bottom-7 left-1 w-4 rounded-l-lg border-2 border-r-0 border-dashed border-harness"
+    aria-hidden="true"
+  >
+    <span class="absolute -top-[9px] -right-[6px] text-sm leading-none text-harness">
+      ▸
+    </span>
+    <span
+      class="absolute top-1/2 -left-[3px] -translate-x-1/2 -translate-y-1/2 -rotate-90 bg-paper px-1 font-[family-name:var(--font-mono)] text-[0.6rem] tracking-wide text-harness uppercase"
+    >
+      ↻ repeat
+    </span>
+  </div>
+
+  <ol class="space-y-2" aria-label="The agent loop, repeating until the model is done">
+    {
+      steps.map((s, i) => (
+        <li>
+          <div class="flex gap-3">
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-harness-tint font-[family-name:var(--font-mono)] text-sm font-700 text-harness"
+              aria-hidden="true"
+            >
+              {s.n}
+            </span>
+            <div class="min-w-0">
+              <p class="leading-tight font-600 text-ink">{s.label}</p>
+              <p class="text-sm text-muted">{s.detail}</p>
+              {s.branch && (
+                <p class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                  <span class="chip chip-harness">no tool calls: done</span>
+                  <span class="text-muted">asked for tools? continue ↓</span>
+                </p>
+              )}
+            </div>
+          </div>
+          {i < steps.length - 1 && (
+            <span
+              class="my-1 ml-3.5 block h-3 w-px bg-hairline"
+              aria-hidden="true"
+            />
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</div>

@@ -1,0 +1,89 @@
+---
+/**
+ * Interactive annotated schema. The foundational idea of the tools page: a tool
+ * IS a schema. Click each line of the schema (name / description / parameters)
+ * to reveal its job. Uses the shared [data-tabs] behavior. The lines are the
+ * tabs; the annotation below is the panel.
+ */
+const parts: { id: string; token: string; value: string; note: string }[] = [
+  {
+    id: "name",
+    token: "name",
+    value: '"read"',
+    note: "The handle. The only word the model uses to call the tool, so it should be short, unambiguous, and verb-like.",
+  },
+  {
+    id: "description",
+    token: "description",
+    value: '"Return the text of a file"',
+    note: "This is prompt text. The model decides whether and when to use the tool from this one sentence, so it has to be honest and precise.",
+  },
+  {
+    id: "parameters",
+    token: "parameters",
+    value: "{ path: string }",
+    note: "Typed inputs, validated before the tool runs. The types tell the model what shape of argument to send, and let the harness reject a bad call early.",
+  },
+];
+---
+
+<div data-tabs class="feature mx-auto max-w-2xl">
+  <p class="mb-3 text-center text-sm text-muted">
+    A tool is a schema. Click a line to see its job.
+  </p>
+
+  {/* the schema, with each line a tab */}
+  <div
+    role="tablist"
+    aria-label="Parts of a tool schema"
+    aria-orientation="vertical"
+    class="rounded-2xl border border-hairline bg-paper p-4 font-[family-name:var(--font-mono)] text-sm"
+  >
+    <p class="mb-1 text-[0.72rem] text-muted">// all the model sees of the tool</p>
+    <p class="text-ink">read {`{`}</p>
+    {
+      parts.map((p, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-ann-${p.id}`}
+          aria-controls={`ann-${p.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          class="my-0.5 block w-full rounded px-2 py-1 text-left transition-colors hover:bg-paper-sunk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agent aria-selected:bg-agent-tint/50"
+        >
+          <span class="text-agent">{p.token}</span>
+          <span class="text-muted">: </span>
+          <span class="text-ink">{p.value}</span>
+        </button>
+      ))
+    }
+    <p class="text-ink">{`}`}</p>
+  </div>
+
+  {/* annotation panels */}
+  <div class="mt-4">
+    {
+      parts.map((p, i) => (
+        <div
+          role="tabpanel"
+          id={`ann-${p.id}`}
+          aria-labelledby={`tab-ann-${p.id}`}
+          class="rounded-xl border border-hairline bg-paper-sunk/50 p-4"
+          {...(i === 0 ? { "data-active": "" } : {})}
+        >
+          <p class="font-[family-name:var(--font-mono)] text-xs font-700 tracking-wide text-agent uppercase">
+            {p.token}
+          </p>
+          <p class="mt-1.5 text-sm text-muted">{p.note}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="mt-5 text-center text-sm text-ink">
+    That is the whole tool, as far as the model is concerned. The code that
+    actually reads the file is invisible to it.
+    <strong class="text-ink">The schema is the contract.</strong>
+  </p>
+</div>

@@ -1,0 +1,57 @@
+---
+/** The 5 harness primitives (source §2) as a real semantic table. */
+const primitives: { name: string; what: string }[] = [
+  {
+    name: "Context assembly",
+    what:
+      "Deciding what text goes into the model each turn (history, system prompt, tool schemas, retrieved data).",
+  },
+  {
+    name: "Tool / function calling",
+    what:
+      "A protocol for the model to request actions and receive structured results.",
+  },
+  {
+    name: "The agent loop",
+    what:
+      "The control flow that lets the model take multiple steps autonomously.",
+  },
+  {
+    name: "Execution environment",
+    what:
+      "Where tools actually run (shell, filesystem, API calls) and how that's sandboxed / permissioned.",
+  },
+  {
+    name: "Context management",
+    what:
+      "What to do when history exceeds the window (truncate, summarize / compact, offload to files).",
+  },
+];
+---
+
+<div class="not-prose my-2 overflow-x-auto">
+  <table class="w-full border-collapse text-left text-sm">
+    <caption class="sr-only">The five harness primitives and what each is</caption>
+    <thead>
+      <tr class="border-b-2 border-harness/40">
+        <th scope="col" class="py-2 pr-4 font-700 text-harness">Primitive</th>
+        <th scope="col" class="py-2 font-700 text-harness">What it actually is</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        primitives.map((p) => (
+          <tr class="border-b border-hairline align-top">
+            <th
+              scope="row"
+              class="py-3 pr-4 font-600 whitespace-nowrap text-ink"
+            >
+              {p.name}
+            </th>
+            <td class="py-3 text-muted">{p.what}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

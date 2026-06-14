@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PrimitiveTabs from "../components/PrimitiveTabs.astro";
+
+const title = "The five primitives · harness/agent";
+const description =
+  "A closer look at the five primitives every agent harness is built from: context assembly, tool calling, the loop, the execution environment, and context management.";
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="canvas pt-[clamp(2.5rem,7vw,5.5rem)] pb-20">
+    <!-- ───────────────────────── Hero ───────────────────────── -->
+    <p class="eyebrow eyebrow-harness">Anatomy of a harness</p>
+    <h1 class="hero-title feature">
+      The five primitives every harness is built from.
+    </h1>
+    <p class="standfirst feature">
+      Strip a harness down to the metal and you find a loop wrapped around five
+      moving parts. None is complicated on its own. The engineering, and the
+      difference between a toy and a production agent, is in how you handle each
+      one.
+    </p>
+    <hr class="rule feature" />
+
+    <p>
+      The loop is the spine. The primitives are the organs hanging off it, and
+      one turn touches all five in order: <strong class="text-ink">context
+      assembly</strong> gathers the prompt, history, and tool schemas into one
+      block; <strong class="text-ink">tool calling</strong> is how the model's
+      reply becomes an action; <strong class="text-ink">the loop</strong> runs
+      what it asked for and goes around again; the
+      <strong class="text-ink">execution environment</strong> is where those
+      actions actually land; and <strong class="text-ink">context
+      management</strong> prunes the growing history so the next turn still
+      fits. Five parts, one pass. Pick any one to take it apart.
+    </p>
+
+    <!-- the master-detail tabs widget -->
+    <PrimitiveTabs />
+
+    <!-- ──────────────────────── Closing ──────────────────────── -->
+    <p>
+      That is the whole anatomy: a loop, and five primitives it drives on every
+      pass. None of them is exotic. What separates a toy from a production
+      harness is judgment, exercised turn after turn: what deserves the window,
+      when the loop should stop, which actions need a human, what can safely be
+      forgotten.
+    </p>
+    <p class="flex flex-wrap gap-x-6 gap-y-2">
+      <a
+        href="/tools"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Next: the coding toolset
+      </a>
+      <a
+        href="/context"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        The context window it manages
+      </a>
+      <a
+        href="/"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Back to the overview
+      </a>
+    </p>
+  </article>
+</BaseLayout>

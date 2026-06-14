@@ -1,0 +1,34 @@
+---
+/**
+ * Section heading primitive for the editorial `.canvas` grid.
+ *
+ * Renders as a fragment (eyebrow + <h2> + slotted body) so each piece becomes
+ * a DIRECT child of the page grid. That's what lets prose sit in the centered
+ * reading column while children tagged `.feature` / `.full` break out wider.
+ *
+ * The `id` anchors on the <h2>. Pass `accent="harness" | "agent"` to tint the
+ * eyebrow.
+ */
+interface Props {
+  title?: string;
+  eyebrow?: string;
+  id?: string;
+  accent?: "harness" | "agent";
+}
+
+const { title, eyebrow, id, accent } = Astro.props;
+const eyebrowAccent =
+  accent === "harness"
+    ? "eyebrow-harness"
+    : accent === "agent"
+      ? "eyebrow-agent"
+      : undefined;
+---
+
+{eyebrow && <p class:list={["eyebrow", eyebrowAccent]}>{eyebrow}</p>}
+{title && (
+  <h2 id={id} class="section-title">
+    {title}
+  </h2>
+)}
+<slot />

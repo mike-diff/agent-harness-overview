@@ -1,0 +1,82 @@
+---
+/**
+ * Anatomy of a filling context window: a fixed-budget container with the system
+ * prompt and tool schemas as fixed overhead at the base (teal), the growing
+ * transcript above it, tool results as the space-eater (rust), and the
+ * remaining headroom up to the limit at the top.
+ */
+const segments: {
+  label: string;
+  note: string;
+  h: string;
+  fill: string;
+  border: string;
+  text: string;
+}[] = [
+  {
+    label: "tool results",
+    note: "file reads, command output (the space-eater)",
+    h: "h-20",
+    fill: "bg-agent-tint/50",
+    border: "border-agent/40",
+    text: "text-agent",
+  },
+  {
+    label: "conversation history",
+    note: "every message so far, grows each turn",
+    h: "h-14",
+    fill: "bg-paper-sunk",
+    border: "border-hairline",
+    text: "text-ink",
+  },
+  {
+    label: "tool schemas",
+    note: "what the agent can do",
+    h: "h-9",
+    fill: "bg-harness-tint/50",
+    border: "border-harness/30",
+    text: "text-harness",
+  },
+  {
+    label: "system prompt",
+    note: "who the agent is (fixed)",
+    h: "h-9",
+    fill: "bg-harness-tint/50",
+    border: "border-harness/30",
+    text: "text-harness",
+  },
+];
+---
+
+<figure class="mx-auto max-w-md">
+  <div class="mb-2 flex items-center justify-between font-[family-name:var(--font-mono)] text-[0.65rem] font-700 tracking-wide text-agent uppercase">
+    <span>context limit</span>
+    <span class="text-muted">fixed budget of tokens</span>
+  </div>
+
+  <div class="space-y-1.5 rounded-xl border-2 border-solid border-ink/25 bg-paper p-2">
+    <div
+      class="flex h-7 items-center justify-center rounded border border-dashed border-hairline text-[0.65rem] text-muted"
+    >
+      remaining headroom
+    </div>
+    {
+      segments.map((s) => (
+        <div
+          class:list={["flex flex-col justify-center rounded border px-3", s.h, s.fill, s.border]}
+        >
+          <p class:list={["font-[family-name:var(--font-mono)] text-xs font-700", s.text]}>
+            {s.label}
+          </p>
+          <p class="text-[0.65rem] text-muted">{s.note}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <figcaption class="mx-auto mt-4 max-w-prose text-center text-sm text-muted">
+    Every turn appends to the history and the tool results (in practice the
+    results sit interleaved inside the history, not in one block). The window is
+    fixed, so it fills, and every call carries all of it.
+  </figcaption>
+</figure>

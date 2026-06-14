@@ -1,0 +1,75 @@
+---
+/**
+ * The capstone: the two axes crossed. Rows = domain (the tools wrapper, rust),
+ * columns = mode (the session wrapper, neutral). Every cell holds the SAME
+ * minimal harness-core token (teal). This is where the orthogonality lands:
+ * pick a row and a column and you have a product, but the core never moves.
+ */
+const modes = ["Headless", "Interactive"];
+const rows: { domain: string; tools: string; cells: string[] }[] = [
+  {
+    domain: "Coding",
+    tools: "read · search · write · edit · bash",
+    cells: ["CI fix-it bot", "pair programmer (this session)"],
+  },
+  {
+    domain: "Research",
+    tools: "search · fetch · synthesize",
+    cells: ["nightly report", "research chat"],
+  },
+  {
+    domain: "Trading",
+    tools: "prices · rank · rebalance",
+    cells: ["cron rebalancer", "trading copilot"],
+  },
+];
+---
+
+<figure>
+  <div
+    class="grid grid-cols-[minmax(0,auto)_1fr_1fr] gap-2 md:gap-3"
+    role="presentation"
+  >
+    {/* header row: empty corner + mode labels */}
+    <div></div>
+    {
+      modes.map((m) => (
+        <div class="flex items-center justify-center rounded-lg border border-ink/25 bg-paper px-2 py-2 text-center font-[family-name:var(--font-mono)] text-[0.7rem] font-700 tracking-wide text-ink uppercase">
+          {m}
+        </div>
+      ))
+    }
+
+    {/* one domain per row: rust label + two cells, each with the same core */}
+    {
+      rows.map((r) => (
+        <Fragment>
+          <div class="flex flex-col justify-center rounded-lg border-2 border-solid border-agent bg-agent-tint/30 px-2 py-2 md:px-3">
+            <p class="font-[family-name:var(--font-mono)] text-[0.7rem] font-700 tracking-wide text-agent uppercase">
+              {r.domain}
+            </p>
+            <p class="mt-0.5 hidden text-[0.6rem] text-muted sm:block">
+              {r.tools}
+            </p>
+          </div>
+          {r.cells.map((label) => (
+            <div class="flex flex-col items-center justify-center gap-2 rounded-lg border border-hairline bg-paper p-2 md:p-3">
+              <div class="rounded-md border-2 border-dashed border-harness bg-harness-tint/40 px-2 py-1 text-center">
+                <span class="font-[family-name:var(--font-mono)] text-[0.6rem] font-700 tracking-wide text-harness uppercase">
+                  core
+                </span>
+              </div>
+              <p class="text-center text-[0.7rem] leading-tight text-muted">
+                {label}
+              </p>
+            </div>
+          ))}
+        </Fragment>
+      ))
+    }
+  </div>
+  <figcaption class="mx-auto mt-8 max-w-prose text-center text-base font-600 text-ink">
+    Pick a row (which tools) and a column (how you run it). Six products,
+    <span class="text-harness">one identical harness core</span> in every cell.
+  </figcaption>
+</figure>

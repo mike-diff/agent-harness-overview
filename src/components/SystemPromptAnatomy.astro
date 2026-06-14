@@ -1,0 +1,38 @@
+---
+/**
+ * Anatomy of a system prompt: the structured text that sits at the top of every
+ * context window and gives the agent its identity, rules, and behavior.
+ */
+const parts: { label: string; note: string }[] = [
+  { label: "Role", note: "who the agent is" },
+  { label: "Capabilities", note: "what it is allowed to do" },
+  { label: "Constraints", note: "what it must never do" },
+  { label: "Workflow", note: "how it works, step by step" },
+  { label: "Output format", note: "the shape its replies should take" },
+];
+---
+
+<figure class="mx-auto max-w-lg">
+  <div class="mb-2 flex items-center justify-between font-[family-name:var(--font-mono)] text-[0.65rem] font-700 tracking-wide text-harness uppercase">
+    <span>system prompt</span>
+    <span class="text-muted">present on every turn</span>
+  </div>
+
+  <div class="divide-y divide-hairline rounded-xl border border-hairline bg-paper">
+    {
+      parts.map((p) => (
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 py-3">
+          <span class="font-[family-name:var(--font-mono)] text-sm font-700 text-harness">
+            {p.label}
+          </span>
+          <span class="text-sm text-muted">{p.note}</span>
+        </div>
+      ))
+    }
+  </div>
+
+  <figcaption class="mx-auto mt-4 max-w-prose text-center text-sm text-muted">
+    Because it rides along on every single turn, the system prompt is the most
+    leveraged text in the whole system.
+  </figcaption>
+</figure>

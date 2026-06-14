@@ -1,0 +1,31 @@
+---
+/**
+ * Write-then-recall in action: the agent writes a note to a file, the window
+ * moves on and is compacted, and a single read brings the note back.
+ */
+---
+
+<figure class="mx-auto max-w-xl">
+  <p class="mb-2 font-[family-name:var(--font-mono)] text-[0.65rem] font-700 tracking-wide text-harness uppercase">
+    write now, recall later
+  </p>
+  <div class="space-y-3 rounded-xl border border-hairline bg-paper p-4 font-[family-name:var(--font-mono)] text-xs">
+    <div>
+      <p class="text-muted">turn 4</p>
+      <p class="text-ink">write {`{`} path: "plan.md", content: "Refactor auth, then add SSO" {`}`}</p>
+      <p class="text-harness">→ wrote plan.md</p>
+    </div>
+    <p class="text-center text-[0.65rem] text-muted">
+      . . . 30 turns later, the window has been compacted . . .
+    </p>
+    <div>
+      <p class="text-muted">turn 34</p>
+      <p class="text-ink">read {`{`} path: "plan.md" {`}`}</p>
+      <p class="text-harness">→ "Refactor auth, then add SSO"</p>
+    </div>
+  </div>
+  <figcaption class="mx-auto mt-3 max-w-prose text-center text-sm text-muted">
+    The plan left working memory long ago, but it was on disk, so a single read
+    brings it straight back.
+  </figcaption>
+</figure>

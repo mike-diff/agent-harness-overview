@@ -1,0 +1,59 @@
+---
+/**
+ * Primitive 05 diagram: a growing history overflowing the finite window, then
+ * compacted. Old turns (rust, "over the limit") collapse into a teal summary so
+ * the live history fits again.
+ */
+const overflow = Array.from({ length: 6 });
+const spill = Array.from({ length: 2 });
+const kept = Array.from({ length: 3 });
+---
+
+<figure class="mx-auto max-w-2xl">
+  <div class="grid items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
+    {/* before: overflowing */}
+    <div>
+      <p class="mb-2 text-center text-xs font-700 tracking-wide text-muted uppercase">
+        history grows
+      </p>
+      <div class="rounded-xl border-2 border-solid border-agent/60 bg-paper p-2">
+        <div class="space-y-1">
+          {overflow.map(() => <div class="h-3 rounded bg-paper-sunk" />)}
+          {spill.map(() => <div class="h-3 rounded bg-agent/25" />)}
+        </div>
+        <p class="mt-2 text-center text-[0.65rem] font-700 tracking-wide text-agent uppercase">
+          over the limit
+        </p>
+      </div>
+    </div>
+
+    <p
+      class="rotate-90 text-center text-xl text-muted sm:rotate-0"
+      aria-hidden="true"
+    >
+      →
+    </p>
+
+    {/* after: compacted */}
+    <div>
+      <p class="mb-2 text-center text-xs font-700 tracking-wide text-muted uppercase">
+        compacted
+      </p>
+      <div class="rounded-xl border-2 border-dashed border-harness bg-paper p-2">
+        <div class="space-y-1">
+          <div class="rounded bg-harness-tint px-2 py-1 text-center font-[family-name:var(--font-mono)] text-[0.6rem] font-700 tracking-wide text-harness uppercase">
+            summary of earlier turns
+          </div>
+          {kept.map(() => <div class="h-3 rounded bg-paper-sunk" />)}
+        </div>
+        <p class="mt-2 text-center text-[0.65rem] font-700 tracking-wide text-harness uppercase">
+          fits again
+        </p>
+      </div>
+    </div>
+  </div>
+  <figcaption class="mx-auto mt-5 max-w-prose text-center text-sm text-muted">
+    Old turns are summarized into a recap so the live history stays inside the
+    window.
+  </figcaption>
+</figure>

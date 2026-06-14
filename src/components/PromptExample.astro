@@ -1,0 +1,41 @@
+---
+/**
+ * A concrete system prompt: the five abstract parts from the anatomy diagram,
+ * written out as real text. Section labels in teal, the prompt body in ink.
+ */
+const lines: { kind: "label" | "body"; text: string }[] = [
+  { kind: "label", text: "role" },
+  { kind: "body", text: "You are a release-notes writer for a software team." },
+  { kind: "label", text: "capabilities" },
+  { kind: "body", text: "You may read the diff and the changelog. You cannot edit code." },
+  { kind: "label", text: "constraints" },
+  { kind: "body", text: "Never invent a feature that is not in the diff." },
+  { kind: "body", text: "Never include internal ticket numbers." },
+  { kind: "label", text: "workflow" },
+  { kind: "body", text: "1. Group changes into Features, Fixes, and Chores." },
+  { kind: "body", text: "2. Write one plain line per change, newest first." },
+  { kind: "label", text: "output format" },
+  { kind: "body", text: "A single markdown list." },
+];
+---
+
+<figure class="mx-auto max-w-xl">
+  <p class="mb-2 font-[family-name:var(--font-mono)] text-[0.65rem] font-700 tracking-wide text-harness uppercase">
+    a system prompt, filled in
+  </p>
+  <div class="rounded-xl border border-hairline bg-paper-sunk/60 p-4 font-[family-name:var(--font-mono)] text-xs leading-relaxed">
+    {
+      lines.map((l) =>
+        l.kind === "label" ? (
+          <p class="mt-3 text-harness first:mt-0"># {l.text}</p>
+        ) : (
+          <p class="text-ink">{l.text}</p>
+        ),
+      )
+    }
+  </div>
+  <figcaption class="mx-auto mt-3 max-w-prose text-center text-sm text-muted">
+    The same five parts from the diagram above, written out: specific, ordered,
+    with the constraints stated as hard rules.
+  </figcaption>
+</figure>

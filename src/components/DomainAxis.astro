@@ -1,0 +1,65 @@
+---
+/**
+ * The FIRST wrapper (the tools/domain axis): the same harness core dropped into
+ * three different domain shells. Trimmed to two beats: (a) the bare core, then
+ * (b) the same core wrapped three ways. Inner content only; the surrounding
+ * band comes from DiagramBand.
+ */
+import HarnessCore from "./HarnessCore.astro";
+
+const domains: { name: string; tools: string[]; env: string }[] = [
+  {
+    name: "Coding agent",
+    tools: ["read", "search", "write", "edit", "bash"],
+    env: "a real codebase + tests",
+  },
+  {
+    name: "Research agent",
+    tools: ["search", "fetch", "synthesize"],
+    env: "the open web",
+  },
+  {
+    name: "Trading agent",
+    tools: ["fetch_prices", "rank", "rebalance"],
+    env: "market data + a portfolio",
+  },
+];
+---
+
+<figure class="reveal mx-auto mb-3 max-w-md" style="animation-delay:0ms">
+  <figcaption class="mb-2 text-center text-sm text-muted">
+    a. The harness on its own: domain-agnostic
+  </figcaption>
+  <HarnessCore />
+</figure>
+
+<p class="mb-3 text-center text-xl text-muted" aria-hidden="true">↓</p>
+
+<figure class="reveal" style="animation-delay:120ms">
+  <figcaption class="mb-4 text-center text-sm text-muted">
+    b. Wrap it in tools and an environment and you get an agent
+  </figcaption>
+  <ul class="grid gap-3 sm:grid-cols-3">
+    {
+      domains.map((d) => (
+        <li class="rounded-xl border-2 border-solid border-agent bg-agent-tint/30 p-3">
+          <p class="mb-1 font-[family-name:var(--font-mono)] text-xs font-700 tracking-wide text-agent uppercase">
+            {d.name}
+          </p>
+          <p class="mb-2 text-[0.7rem] text-muted">env: {d.env}</p>
+          <ul class="mb-3 flex flex-wrap gap-1" aria-label={`${d.name} tools`}>
+            {d.tools.map((t) => (
+              <li class="chip chip-agent text-[0.6rem]">{t}</li>
+            ))}
+          </ul>
+          <HarnessCore compact />
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mx-auto mt-6 max-w-prose text-center text-base font-600 text-ink">
+    Swap the tools, the prompt, and the environment and you get a different
+    agent. The <span class="text-harness">harness core is identical in all
+    three.</span>
+  </p>
+</figure>

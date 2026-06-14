@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import DiagramBand from "../components/DiagramBand.astro";
+import AnnotatedSchema from "../components/AnnotatedSchema.astro";
+import ToolExplorer from "../components/ToolExplorer.astro";
+import ToolSpectrum from "../components/ToolSpectrum.astro";
+
+const title = "The coding toolset · harness/agent";
+const description =
+  "The five core tools a coding agent is built from: read, search, write, edit, and bash. What a tool actually is (a schema), the read-only vs mutating split, and why bash is the escape hatch.";
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="canvas pt-[clamp(2.5rem,7vw,5.5rem)] pb-20">
+    <!-- ───────────────────────── Hero ───────────────────────── -->
+    <p class="eyebrow eyebrow-agent">The coding toolset</p>
+    <h1 class="hero-title feature">
+      The five tools a coding agent can't live without.
+    </h1>
+    <p class="standfirst feature">
+      A harness with no tools is just a chatbot: it can think, but it cannot
+      touch anything. Tools are the hands. For a coding agent, five of them do
+      almost all of the work. But first, a more basic question.
+    </p>
+    <hr class="rule feature" />
+
+    <!-- ─────────────── Start with the schema ─────────────── -->
+    <Section
+      eyebrow="First principles"
+      accent="agent"
+      id="schema"
+      title="What is a tool, actually? A schema."
+    >
+      <p class="lede">
+        Not the code that runs. To the model, a tool is just a schema: a name, a
+        description, and a set of typed parameters. That is the entire surface it
+        sees, and it is the unit every tool on this page is made of.
+      </p>
+    </Section>
+
+    <AnnotatedSchema />
+
+    <!-- ─────────────── The five that matter ─────────────── -->
+    <Section
+      eyebrow="The toolkit"
+      accent="agent"
+      id="toolkit"
+      title="Five schemas that do the work"
+    >
+      <p class="lede">
+        With the shape clear, the five core tools are just five schemas, and the
+        ones a coding agent leans on hardest. One of them, search, is the
+        discovery step: it finds what to read before read can see it. Pick any
+        tool to see its schema, an example call, and what comes back.
+      </p>
+    </Section>
+
+    <ToolExplorer />
+
+    <!-- ──────────────── read-only vs mutating ──────────────── -->
+    <Section
+      eyebrow="The line that matters"
+      accent="agent"
+      id="safety"
+      title="Two kinds of tool: looking and changing"
+    >
+      <p class="lede">
+        Notice the split in the explorer. read and search only look. They
+        observe the codebase and change nothing, so they are harmless by default
+        and rarely need a gate. Rarely, not never: reading a secrets file or
+        anything outside the workspace is how data leaks, so good harnesses gate
+        those reads too. write, edit, and bash change the world, and those are
+        the ones that can do real damage.
+      </p>
+      <p>
+        That line is the first thing a harness cares about, because it decides
+        what needs a permission gate. A coding agent can be trusted to read and
+        search the project on its own all day. The moment it wants to write,
+        edit, or run a shell command is where a human or a policy gets a say. It
+        is the same boundary the
+        <a
+          href="/primitives"
+          class="font-600 text-harness underline decoration-from-font underline-offset-2"
+          >execution environment</a
+        > draws, seen from the tools' side.
+      </p>
+    </Section>
+
+    <!-- ──────────────── bash, the escape hatch ──────────────── -->
+    <Section
+      eyebrow="The escape hatch"
+      accent="agent"
+      id="bash"
+      title="Why bash does not make the others redundant"
+    >
+      <p class="lede">
+        Here is the strange part. bash can already do everything the other four
+        can. <span class="chip">cat</span> reads a file, a redirect writes one,
+        <span class="chip">sed</span> edits in place, <span class="chip">grep</span>
+        searches. So why keep four dedicated tools when one shell tool covers
+        them all?
+      </p>
+      <p>
+        Safety, structure, and reliability. A call like
+        <span class="chip chip-agent">edit(path, old, new)</span> is narrow: it
+        does exactly one well-defined thing, its arguments can be checked before
+        it runs, and it is easy to gate behind a permission. Raw shell is the
+        opposite: unconstrained power, where a single wrong command can do real
+        damage.
+      </p>
+      <p>
+        So the five are not redundant. read, search, write, and edit are the
+        narrow, well-lit paths the agent takes by default. bash is the escape
+        hatch it reaches for when nothing narrower will do.
+      </p>
+    </Section>
+    <DiagramBand class="full"><ToolSpectrum /></DiagramBand>
+
+    <!-- ──────────────────────── Closing ──────────────────────── -->
+    <p>
+      Remove these tools and the coding agent collapses back into a chatbot. Swap
+      them for search and fetch and it becomes a research agent. The tools are
+      not the harness and not the model: they are the hands you bolt on to make
+      it a coding agent in the first place.
+    </p>
+    <p class="flex flex-wrap gap-x-6 gap-y-2">
+      <a
+        href="/context"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Next: the context window
+      </a>
+      <a
+        href="/oversight"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Where the gates go: oversight
+      </a>
+      <a
+        href="/primitives"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        See the primitives underneath
+      </a>
+      <a
+        href="/"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Back to the overview
+      </a>
+    </p>
+  </article>
+</BaseLayout>

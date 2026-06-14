@@ -1,0 +1,164 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import DiagramBand from "../components/DiagramBand.astro";
+import MemoryLayers from "../components/MemoryLayers.astro";
+import MemoryExample from "../components/MemoryExample.astro";
+
+const title = "Memory · harness/agent";
+const description =
+  "An agent has two kinds of memory: the context window (working memory, volatile) and long-term memory (files, notes, retrieval; durable). How a harness writes things down and recalls them.";
+
+const forms: { form: string; what: string; good: string }[] = [
+  {
+    form: "Scratchpad / files",
+    what: "Notes the agent writes to disk and reads back: a plan, a running log, a findings file.",
+    good: "Carrying state across a long task without bloating the window.",
+  },
+  {
+    form: "Retrieval (RAG)",
+    what: "A large body of documents made searchable ahead of time; the agent pulls back the few passages most relevant to the task at hand.",
+    good: "Drawing on far more knowledge than could ever fit in a window.",
+  },
+  {
+    form: "Structured store",
+    what: "Explicit records the agent writes and queries: facts, preferences, entities, keyed for lookup.",
+    good: "Remembering specific, durable facts across whole sessions.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="canvas pt-[clamp(2.5rem,7vw,5.5rem)] pb-20">
+    <p class="eyebrow eyebrow-harness">Memory</p>
+    <h1 class="hero-title feature">An agent has two kinds of memory.</h1>
+    <p class="standfirst feature">
+      One is the context window: fast, present, and lost whenever the window is
+      compacted or the session ends. The other is durable, and it is what lets
+      an agent remember anything at all beyond right now.
+    </p>
+    <hr class="rule feature" />
+
+    <p>
+      The context window is working memory, the agent's mind for a single turn.
+      But a window is volatile and finite. Anything an agent needs to keep,
+      across the window's limits or across whole sessions, has to live somewhere
+      more permanent.
+    </p>
+
+    <Section
+      eyebrow="The split"
+      accent="harness"
+      id="two"
+      title="Working memory and long-term memory"
+    >
+      <p class="lede">
+        Working memory is the context window. It is rebuilt every turn and holds
+        only what this step needs. It is fast and it is volatile: when the turn
+        ends, or the window is compacted, whatever was in it is gone unless it
+        was saved.
+      </p>
+      <p>
+        Long-term memory is durable. It outlives the window and the session:
+        notes written to a file, a running scratchpad, records in a store,
+        documents in a knowledge base. The agent does not hold it in mind; it
+        goes and gets it when it needs it.
+      </p>
+    </Section>
+
+    <DiagramBand class="full"><MemoryLayers /></DiagramBand>
+
+    <Section
+      eyebrow="The forms"
+      accent="harness"
+      id="forms"
+      title="Long-term memory comes in a few shapes"
+    >
+      <p class="lede">
+        Long-term memory is not one thing. In practice it shows up in three
+        forms, and most capable agents use more than one.
+      </p>
+      <p>
+        The judgment underneath all three is the same: deciding what is worth
+        keeping. Writing down everything is its own kind of clutter, so the skill
+        is saving what will matter later and letting the rest go.
+      </p>
+    </Section>
+
+    <div class="popout">
+      <table class="w-full border-collapse text-left text-sm">
+        <caption class="sr-only">The forms long-term memory takes</caption>
+        <thead>
+          <tr class="border-b-2 border-harness/40">
+            <th scope="col" class="py-2 pr-4 font-700 text-harness">Form</th>
+            <th scope="col" class="py-2 pr-4 font-700 text-harness">What it is</th>
+            <th scope="col" class="py-2 font-700 text-harness">Good for</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            forms.map((f) => (
+              <tr class="border-b border-hairline align-top">
+                <th scope="row" class="py-3 pr-4 font-600 whitespace-nowrap text-ink">
+                  {f.form}
+                </th>
+                <td class="py-3 pr-4 text-muted">{f.what}</td>
+                <td class="py-3 text-ink">{f.good}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <Section
+      eyebrow="The pattern"
+      accent="harness"
+      id="pattern"
+      title="Write it down, recall on demand"
+    >
+      <p class="lede">
+        The move is the same one people use. You do not keep everything in your
+        head; you write down what matters and look it back up later. An agent
+        offloads detail out of the window and pulls it back when it becomes
+        relevant again.
+      </p>
+      <p>
+        This is what keeps a long-running agent both lean and capable. The window
+        stays small and focused, while nothing important is truly lost.
+        Retrieval is the bridge: given the task at hand, find the right past
+        notes and bring just those back into the window. And no new machinery is
+        needed for most of it: the agent writes and recalls its notes with the
+        same write and read tools it already has.
+      </p>
+    </Section>
+
+    <MemoryExample />
+
+    <p>
+      Working memory is the constraint; long-term memory is the escape from it. A
+      harness that can write things down and recall them on demand can work far
+      past the size of any single window.
+    </p>
+    <p class="flex flex-wrap gap-x-6 gap-y-2">
+      <a
+        href="/steering"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Next: steering
+      </a>
+      <a
+        href="/context"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Working memory: the context window
+      </a>
+      <a
+        href="/"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Back to the overview
+      </a>
+    </p>
+  </article>
+</BaseLayout>

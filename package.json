@@ -1,0 +1,33 @@
+{
+  "name": "agent-harness-overview",
+  "description": "A visual, plain-language explainer of what an agent harness is, and how a coding agent is just one thing you build with it.",
+  "version": "0.0.1",
+  "type": "module",
+  "packageManager": "pnpm@11.2.2",
+  "author": "mike-diff",
+  "license": "MIT",
+  "homepage": "https://github.com/mike-diff/agent-harness-overview#readme",
+  "repository": {
+    "type": "git",
+    "url": "github:mike-diff/agent-harness-overview"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "deploy": "astro build && wrangler pages deploy",
+    "cf:dev": "astro build && wrangler pages dev"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "astro": "^6.4.4",
+    "tailwindcss": "^4.3.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.100.0"
+  }
+}

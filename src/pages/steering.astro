@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import DiagramBand from "../components/DiagramBand.astro";
+import SystemPromptAnatomy from "../components/SystemPromptAnatomy.astro";
+import PromptExample from "../components/PromptExample.astro";
+
+const title = "Steering · harness/agent";
+const description =
+  "The system prompt is the primary lever for shaping an agent: its identity, its rules, and its behavior. What goes in it, and why it is the strongest lever you have.";
+
+const techniques: { technique: string; why: string }[] = [
+  {
+    technique: "Order it: role and constraints first",
+    why: "Rules stated up front are weighted more heavily and are harder to miss than ones buried mid-prompt.",
+  },
+  {
+    technique: "Be specific, not verbose",
+    why: "A short, concrete rule is followed more reliably than a long, hedged paragraph.",
+  },
+  {
+    technique: "Use hard gates",
+    why: '"Stop, you must do X before Y" is obeyed where "please try to" is quietly skipped.',
+  },
+  {
+    technique: "Show an example",
+    why: "One example of the output you want shapes the model more than a sentence describing it.",
+  },
+  {
+    technique: "Name the steps",
+    why: "For multi-step work, label the phases so the agent can track where it is.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="canvas pt-[clamp(2.5rem,7vw,5.5rem)] pb-20">
+    <p class="eyebrow eyebrow-harness">Steering</p>
+    <h1 class="hero-title feature">
+      The system prompt is how you steer an agent.
+    </h1>
+    <p class="standfirst feature">
+      The model is a generic engine. The system prompt is where you give it an
+      identity, a job, and its rules. It is the steering wheel.
+    </p>
+    <hr class="rule feature" />
+
+    <p>
+      Swap nothing but the system prompt and the same model becomes a careful
+      code reviewer, a terse data extractor, or a patient tutor. Almost
+      everything you want an agent to be, you say here.
+    </p>
+
+    <Section
+      eyebrow="What it does"
+      accent="harness"
+      id="what"
+      title="The text that rides along on every turn"
+    >
+      <p class="lede">
+        The system prompt sits at the very top of every context window, ahead of
+        the conversation. It tells the model who it is, what it is allowed to do,
+        what it must never do, how to go about its work, and the shape its
+        answers should take.
+      </p>
+      <p>
+        Because it rides along on every single turn, it is the most leveraged
+        text in the system. A one-off instruction can be forgotten as the
+        conversation scrolls past; the system prompt is always present, so it
+        shapes behavior far more reliably.
+      </p>
+    </Section>
+
+    <DiagramBand class="full"><SystemPromptAnatomy /></DiagramBand>
+
+    <PromptExample />
+
+    <Section
+      eyebrow="Writing one that works"
+      accent="harness"
+      id="craft"
+      title="What makes a good system prompt"
+    >
+      <p class="lede">
+        The structure is the easy part. Making an agent actually behave takes a
+        handful of habits that hold up in practice.
+      </p>
+    </Section>
+
+    <div class="popout">
+      <table class="w-full border-collapse text-left text-sm">
+        <caption class="sr-only">
+          Techniques for writing an effective system prompt
+        </caption>
+        <thead>
+          <tr class="border-b-2 border-harness/40">
+            <th scope="col" class="py-2 pr-4 font-700 text-harness">Technique</th>
+            <th scope="col" class="py-2 font-700 text-harness">Why it works</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            techniques.map((t) => (
+              <tr class="border-b border-hairline align-top">
+                <th scope="row" class="py-3 pr-4 font-600 text-ink">
+                  {t.technique}
+                </th>
+                <td class="py-3 text-muted">{t.why}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <Section
+      eyebrow="Why it is the strongest lever"
+      accent="harness"
+      id="lever"
+      title="Where intent lives"
+    >
+      <p class="lede">
+        It is worth knowing what the prompt cannot do. It cannot grant an
+        ability the tools do not provide, and a model can still drift from even
+        a well-written one over a long task. Words steer; they do not enforce.
+      </p>
+      <p>
+        That is why steering is paired with harder controls: the gates and
+        limits of oversight. The model supplies the raw capability, the prompt
+        supplies the purpose, and it is still the cheapest, highest-leverage
+        change you can make, and usually the first place to look when an agent
+        misbehaves. Just not the only one.
+      </p>
+    </Section>
+
+    <p>
+      Tools give an agent hands and the loop gives it persistence, but the system
+      prompt gives it intent. It is the difference between a capable engine and
+      an agent that does the thing you actually wanted.
+    </p>
+    <p class="flex flex-wrap gap-x-6 gap-y-2">
+      <a
+        href="/oversight"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Next: oversight, the harder controls
+      </a>
+      <a
+        href="/primitives"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        How the prompt is assembled into context
+      </a>
+      <a
+        href="/"
+        class="font-600 text-harness underline decoration-from-font underline-offset-2"
+      >
+        Back to the overview
+      </a>
+    </p>
+  </article>
+</BaseLayout>
